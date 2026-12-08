@@ -39,7 +39,9 @@ function Component({p,index}:{p:Part;index:number}) {
 export default function Courant() {
   return <board width={160} height={100} layers={6} thickness={1.6}
     title="Courant standalone Rev A" solderMaskColor="black" silkscreenColor="white"
-    minTraceWidth={0.15} autorouter="none">
+    minTraceWidth={0.15} autorouter="none" isViaInPadAllowed>
+    {/* Via-in-pad is allowed for the switchers' thermal vias below, the only
+        vias placed in this file. */}
     {/* Routing is handed off: tscircuit's capacity-autorouter does not converge
         on this board (docs/board.md section 3), so asking for it costs ~17
         minutes per build and still emits no copper. `none` keeps every build
