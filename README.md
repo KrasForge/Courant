@@ -17,7 +17,7 @@
 ## See It
 
 <p align="center">
-  <img src="docs/media/images/case_hero.png" alt="RADIAN desktop instrument: six knobs, push encoder, MIDI DIN and five patch jacks on a red front panel in a black case" width="820">
+  <img src="docs/media/images/case_hero.png" alt="RADIAN desktop instrument: six knobs labelled TENSION, DECAY, CHAOS and DRIVE, DELAY, REVERB, a push encoder, MIDI DIN and five patch jacks on a red front panel in a black case" width="820">
 </p>
 
 ```text
