@@ -86,6 +86,9 @@ for p in PARTS:
 # two-row pot openings. MODE remains in its original raised insert.
 panel=old['panel'][0]
 panel=panel.fuse(cq.Compound.makeCompound([cyl(x,y,3.5,-.02,2.04) for x,y in OLD_POTS])).clean()
+# The retired macro labels under the old pots are also cut into the faceplate as
+# 0.28 mm pockets (y 67.5-69.5); fill them so the faceplate carries only current labels.
+panel=panel.fuse(cq.Compound.makeCompound([model.rect(x-5.5,66.8,11,3.4,1.5,.5) for x,_ in OLD_POTS])).clean()
 panel=panel.intersect(model.rect(-1,-1,205,131,0,2)).clean()  # retain exact 2.00 mm faceplate thickness
 for x,y in NEW_POTS:
     panel=panel.cut(cyl(x,y,POT_HOLE_R,-.05,2.10)).clean()
@@ -129,11 +132,21 @@ assert _glyph_width('W')>2*_glyph_width('I'),'engraving font fell back to missin
 def text_shape(txt,x,y,size=2.0,z=1.77):
     q=cq.Workplane('XY').text(txt,size,.21,halign='center',valign='center',fontPath=str(ENGRAVING_FONT)).val()
     return q.translate((x,y,z))
-for txt,(x,_) in zip(['TENSION','DECAY','CHAOS'],PRIMARY_POTS):
-    keep.append(text_shape(txt,x,112.5,2.0))
-keep.append(text_shape('FX',50,70,1.6))
-for txt,(x,_) in zip(['DRIVE','DELAY','REVERB'],FX_POTS):
-    keep.append(text_shape(txt,x,59.0,1.65))
+# Primary labels sit midway between the large-knob tops (y 107.5) and the RADIAN
+# logo baseline (y 113.0); at y 112.5 TENSION ran into the logo.
+PRIMARY_LABEL_Y=110.25
+legacy_engraving=list(keep)
+labels=[text_shape(txt,x,PRIMARY_LABEL_Y,2.0) for txt,(x,_) in zip(['TENSION','DECAY','CHAOS'],PRIMARY_POTS)]
+labels.append(text_shape('FX',50,70,1.6))
+labels+=[text_shape(txt,x,59.0,1.65) for txt,(x,_) in zip(['DRIVE','DELAY','REVERB'],FX_POTS)]
+# Every generated label keeps at least 1 mm from the retained engraving (logo, VOICES, ...).
+for lab in labels:
+    lb=lab.BoundingBox()
+    for s in legacy_engraving:
+        sb=s.BoundingBox()
+        assert (lb.xmax+1.0<sb.xmin or sb.xmax+1.0<lb.xmin or
+                lb.ymax+1.0<sb.ymin or sb.ymax+1.0<lb.ymin),('label crowds engraving',lb.center,sb.center)
+keep+=labels
 engraving=cq.Compound.makeCompound(keep)
 items['engraving_reference']=(engraving,old['engraving_reference'][1])
 
