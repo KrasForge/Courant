@@ -3,7 +3,7 @@ import os, sys, json, pickle, re, numpy as np
 os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
 import trimesh, pyrender
 from PIL import Image, ImageDraw, ImageFont
-P = pickle.load(open('parts.pkl', 'rb'))
+P = pickle.load(open(os.environ.get('PARTS', 'parts.pkl'), 'rb'))
 BG = np.array([241, 241, 240]) / 255
 AMB = float(os.environ.get('AMB', 0.45)); K1 = float(os.environ.get('K1', 0.62)); K2 = float(os.environ.get('K2', 0.12))
 # Fixed world lights (towards the light): from above and slightly in front, and a weak one from the left.
@@ -24,7 +24,8 @@ EXPLODE = {'front': 58.0, 'panelboard': 26.0, 'frame': 0.0, 'mainboard': 0.0, 'd
 MODES = {'desktop': {'dock', 'front', 'panelboard', 'mainboard', 'frame'},
          'module': {'front', 'panelboard', 'mainboard', 'frame'},
          'exploded': {'dock', 'front', 'panelboard', 'mainboard', 'frame'},
-         'internal': {'panelboard', 'mainboard', 'frame'}}
+         'internal': {'panelboard', 'mainboard', 'frame'},
+         'board': {'panelboard', 'mainboard'}}
 def to_linear(c):
     # XCAF stores linear RGB; the renderer writes its result without a display transform, so the
     # base colour is given in sRGB to show the CAD colours as designed.

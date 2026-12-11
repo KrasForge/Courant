@@ -39,6 +39,11 @@ def hx(c,default='#30362f'):
     rgb=c.toTuple()[:3]
     return '#'+''.join(f'{max(0,min(255,round(v*255))):02x}' for v in rgb)
 
+import re
+def refs_matching(board,pattern):
+    refs=sorted(set(re.findall(r'"Reference" "([A-Z]+\d+)"',Path(board).read_text())))
+    return ','.join(r for r in refs if re.fullmatch(pattern,r))
+
 # KiCad-placed native exports.
 panel_board=ptx(load(exp(PANEL,'panel_board',board_only=True)))
 main_board=mtx(load(exp(MAIN,'main_board',board_only=True)))
@@ -53,7 +58,9 @@ panel_groups={
  'P_MOLEX':('J201,J202,J306','#ded6b7'),
  'P_BUTTONS':('SW3,SW4','#252724'),
  'P_ACTIVE':('U1,U2,D1,D2,D3,D4,L1,F1,F2','#252724'),
- 'P_PASSIVES':('R*,C*','#9b8d6c'),
+ # Exact R/C references: kicad-cli's 'R*' also matches the RV pots, which then
+ # export twice (once per group) and fight over their colour.
+ 'P_PASSIVES':(refs_matching(PANEL,r'[RC]\d+'),'#9b8d6c'),
 }
 main_groups={
  'M_STACK':('J17,J18','#252724'),
