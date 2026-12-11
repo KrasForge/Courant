@@ -1,0 +1,3 @@
+[
+ {"id": "main_board_front", "title": "MAINBOARD / COMPONENT SIDE", "mode": "board", "image_size": [3000, 2100], "direction": [0.85, -1.25, 0.95], "up": [0, 0, 1], "file": "main_board_front.png"}
+]
