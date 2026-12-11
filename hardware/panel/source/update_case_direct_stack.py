@@ -118,8 +118,16 @@ for s in eng.Solids():
     old_macro=(66.5<=b.ymin<=70.0 and b.ymax<=70.5 and
                ((37.5<=b.xmin<=46.0) or (75.5<=b.xmin<=84.5) or (114.5<=b.xmin<=121.0)))
     if not old_macro: keep.append(s)
+# Vendored font file: a font *name* falls back silently to a font without these glyphs
+# when it is not installed, and the STEP then carries missing-glyph boxes as labels.
+ENGRAVING_FONT=Path(__file__).resolve().parent/'fonts'/'DejaVuSans.ttf'
+assert ENGRAVING_FONT.is_file(),ENGRAVING_FONT
+def _glyph_width(ch):
+    return cq.Workplane('XY').text(ch,2.0,.21,fontPath=str(ENGRAVING_FONT)).val().BoundingBox().xlen
+# Missing-glyph boxes all have the same width; real I and W do not.
+assert _glyph_width('W')>2*_glyph_width('I'),'engraving font fell back to missing-glyph boxes'
 def text_shape(txt,x,y,size=2.0,z=1.77):
-    q=cq.Workplane('XY').text(txt,size,.21,halign='center',valign='center',font='DejaVu Sans').val()
+    q=cq.Workplane('XY').text(txt,size,.21,halign='center',valign='center',fontPath=str(ENGRAVING_FONT)).val()
     return q.translate((x,y,z))
 for txt,(x,_) in zip(['TENSION','DECAY','CHAOS'],PRIMARY_POTS):
     keep.append(text_shape(txt,x,112.5,2.0))
