@@ -1,0 +1,211 @@
+[
+ {
+  "id": "01_desktop_front_left",
+  "title": "DESKTOP / FRONT LEFT",
+  "mode": "desktop",
+  "file": "01_desktop_front_left.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   -0.85,
+   -1.1,
+   1.4
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "02_desktop_front_right",
+  "title": "DESKTOP / FRONT RIGHT",
+  "mode": "desktop",
+  "file": "02_desktop_front_right.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   0.85,
+   -1.25,
+   0.95
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "03_panel_orthographic",
+  "title": "FRONT PANEL / ORTHOGRAPHIC",
+  "mode": "desktop",
+  "file": "03_panel_orthographic.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   0,
+   0,
+   1
+  ],
+  "up": [
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "04_desktop_rear",
+  "title": "DESKTOP / REAR THREE-QUARTER",
+  "mode": "desktop",
+  "file": "04_desktop_rear.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   1.0,
+   1.3,
+   0.85
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "05_dock_underside",
+  "title": "DESKTOP / UNDERSIDE",
+  "mode": "desktop",
+  "file": "05_dock_underside.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   0.65,
+   -0.8,
+   -1.6
+  ],
+  "up": [
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "06_eurorack_module",
+  "title": "EURORACK MODULE / DOCK REMOVED",
+  "mode": "module",
+  "file": "06_eurorack_module.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   0.9,
+   -1.2,
+   0.85
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "07_exploded_assembly",
+  "title": "EXPLODED / PANEL, BOARDS AND DOCK",
+  "mode": "exploded",
+  "file": "07_exploded_assembly.png",
+  "image_size": [
+   2700,
+   3200
+  ],
+  "direction": [
+   0.95,
+   -1.3,
+   0.65
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "08_internal_boards",
+  "title": "INTERNAL STACK / PANEL AND DOCK HIDDEN",
+  "mode": "internal",
+  "file": "08_internal_boards.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   1.0,
+   -1.1,
+   0.65
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "09_side_elevation",
+  "title": "DESKTOP / RIGHT-SIDE ELEVATION",
+  "mode": "desktop",
+  "file": "09_side_elevation.png",
+  "image_size": [
+   3000,
+   1700
+  ],
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "margin": 0.1
+ },
+ {
+  "id": "10_controls_detail",
+  "title": "DETAIL / CONTROLS AND PATCH CONNECTIONS",
+  "mode": "desktop",
+  "file": "10_controls_detail.png",
+  "image_size": [
+   3000,
+   2100
+  ],
+  "direction": [
+   0.2,
+   -0.32,
+   1.5
+  ],
+  "up": [
+   0,
+   1,
+   0
+  ],
+  "focus": [
+   "CASE_P1_knobs",
+   "CASE_patch_strip",
+   "CASE_mode_blank",
+   "CASE_grille",
+   "CASE_engraving"
+  ],
+  "margin": 0.1
+ }
+]
