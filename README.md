@@ -71,44 +71,18 @@ Slowed about 800×: on the left the wavefront spreads at one speed; on the right
 Two boards in a desktop case: a six-layer **Artix-7 mainboard** (XC7A50T, PCM5102A DAC, MCP3208 CV/pot ADC, opto-isolated MIDI) and a **panel board** 20 mm above it with six knobs, a push encoder, MODE switch, four LEDs and five jacks. Both are routed in KiCad 10; **neither has been fabricated** ([status](hardware/CURRENT_DESIGN.md)).
 
 <p align="center">
-  <img src="docs/media/images/stack_hero.png" alt="RADIAN board stack: the six-knob panel/interface board mated 20 mm above the Artix-7 mainboard" width="760">
-</p>
-
-<p align="center">
   <img src="docs/media/images/case_xray.png" alt="See-through render of the RADIAN case: the panel board with its pots and jacks and the mainboard below it, inside a glass-like enclosure" width="760">
 </p>
 
-| Front left | Front right |
+| Exploded: panel, boards, dock | Front panel |
 | :---: | :---: |
-| ![Desktop instrument from the front left: six knobs, encoder, MIDI DIN and patch strip on the red panel](docs/media/images/cad/01_desktop_front_left.png) | ![Desktop instrument from the front right](docs/media/images/cad/02_desktop_front_right.png) |
+| ![Exploded view: front panel, panel board, mainboard and desktop dock separated vertically](docs/media/images/cad/07_exploded_assembly.png) | ![Front panel seen straight on, with the TENSION / DECAY / CHAOS and DRIVE / DELAY / REVERB labels](docs/media/images/cad/03_panel_orthographic.png) |
+| **Mainboard** | **Panel board** |
+| ![Mainboard, component side: Artix-7 FPGA, Samtec stack headers and Molex connectors](docs/media/images/cad/main_board_front.png) | ![Panel board, component side: six pots, push encoder, MODE switch, four LEDs and five jacks](docs/media/images/cad/panel_board_front.png) |
 
-| Front panel | Controls and patch jacks |
-| :---: | :---: |
-| ![Front panel seen straight on, with the TENSION / DECAY / CHAOS and DRIVE / DELAY / REVERB labels](docs/media/images/cad/03_panel_orthographic.png) | ![Close view of the knobs, MODE switch and patch jacks](docs/media/images/cad/10_controls_detail.png) |
+More angles, both board sides and the module without its dock: [CAD views](docs/media/cad_views.md).
 
-| Exploded: panel, boards, dock | Eurorack module, dock removed |
-| :---: | :---: |
-| ![Exploded view: front panel, panel board, mainboard and desktop dock separated vertically](docs/media/images/cad/07_exploded_assembly.png) | ![Module without its desktop dock, boards visible below the panel](docs/media/images/cad/06_eurorack_module.png) |
-
-| Inside: panel and dock hidden | Rear three-quarter |
-| :---: | :---: |
-| ![Board stack inside the case with the panel and dock hidden](docs/media/images/cad/08_internal_boards.png) | ![Desktop instrument from the rear](docs/media/images/cad/04_desktop_rear.png) |
-
-| Right side | Underside |
-| :---: | :---: |
-| ![Right-side elevation](docs/media/images/cad/09_side_elevation.png) | ![Underside of the desktop dock](docs/media/images/cad/05_dock_underside.png) |
-
-| Mainboard | Panel board |
-| :--- | :--- |
-| ![Mainboard top view rendered from the native KiCad board](docs/media/images/mainboard_top.png) | ![Panel board front view rendered from the native KiCad board](docs/media/images/panel_top.png) |
-| ![Mainboard 3D view](docs/media/images/mainboard_3d.png) | ![Panel board, component side: six pots, push encoder, MODE switch, four LEDs and five jacks, rendered from the KiCad-placed part models](docs/media/images/cad/panel_board_front.png) |
-|  | ![Panel board, stack side: Samtec sockets to the mainboard and the Molex connectors](docs/media/images/cad/panel_board_back.png) |
-
-<p align="center">
-  <img src="docs/media/images/stack_side.png" alt="Side view: Samtec terminal strips on the mainboard reaching into the panel sockets" width="640">
-</p>
-
-<sub>Board layouts are read from the KiCad boards and the case renders from the STEP assembly; some component bodies and the knobs are simplified stand-ins, so these are previews, not mechanical CAD. The ten case views and the two panel-board 3D views are rendered from the STEP assemblies with [`cad_views/`](docs/media/scripts/cad_views/), not by `make_media.sh`. 3D: [`courant_stack.stl`](docs/media/3d/courant_stack.stl) (opens on GitHub), glTF for the [stack](docs/media/3d/courant_stack.glb), [mainboard](docs/media/3d/courant_mainboard.glb) and [panel](docs/media/3d/courant_panel.glb). Regenerate with [`make_media.sh`](docs/media/scripts/make_media.sh).</sub>
+<sub>Some component bodies and the knobs are simplified stand-ins, so these are previews, not mechanical CAD. The case and board renders come from the STEP assemblies via [`cad_views/`](docs/media/scripts/cad_views/), not `make_media.sh`. 3D: [`courant_stack.stl`](docs/media/3d/courant_stack.stl) (opens on GitHub), glTF for the [stack](docs/media/3d/courant_stack.glb), [mainboard](docs/media/3d/courant_mainboard.glb) and [panel](docs/media/3d/courant_panel.glb). Regenerate with [`make_media.sh`](docs/media/scripts/make_media.sh).</sub>
 
 ---
 
