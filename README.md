@@ -75,7 +75,7 @@ Two boards in a desktop case: a six-layer **Artix-7 mainboard** (XC7A50T, PCM510
 </p>
 
 <p align="center">
-  <img src="docs/media/images/case_xray.png" alt="See-through render of the RADIAN case showing both boards, knobs and jacks inside" width="760">
+  <img src="docs/media/images/case_xray.png" alt="See-through render of the RADIAN case: the panel board with its pots and jacks and the mainboard below it, inside a glass-like enclosure" width="760">
 </p>
 
 | Front left | Front right |
